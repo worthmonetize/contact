@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — WorthMonetize</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f4ef;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: #1a1814;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      padding: 3.5rem 3rem;
+      border: 1px solid #e0dbd2;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.06);
+      animation: rise 0.7s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b59a6a;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 em { font-style: italic; color: #b59a6a; }
+
+    .sub {
+      font-size: 0.85rem;
+      color: #888077;
+      line-height: 1.6;
+      margin-bottom: 2.8rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, #e0dbd2, transparent);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.2rem 1.4rem;
+      border: 1px solid #e8e3da;
+      margin-bottom: 1rem;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .contact-item:hover {
+      border-color: #b59a6a;
+      background: #fdf9f4;
+    }
+
+    .item-left { flex: 1; min-width: 0; }
+
+    .item-platform {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #b59a6a;
+      margin-bottom: 0.25rem;
+    }
+
+    .item-email {
+      font-size: 0.92rem;
+      color: #1a1814;
+      text-decoration: none;
+      word-break: break-all;
+      transition: color 0.2s;
+    }
+
+    .item-email:hover { color: #b59a6a; }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: none;
+      border: 1px solid #e0dbd2;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888077;
+      padding: 0.35rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover { border-color: #b59a6a; color: #b59a6a; }
+    .copy-btn.ok { border-color: #7ab88a; color: #7ab88a; }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #aaa49c;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      color: #aaa49c;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #7ab88a;
+      animation: blink 2.2s infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="tag">Contact Us</p>
+    <h1>Reach <em>out</em> to us.</h1>
+    <p class="sub">We'd love to hear from you. Drop us a message at either address below.</p>
+
+    <div class="divider"></div>
+
+    <div class="contact-item">
+      <div class="item-left">
+        <p class="item-platform">Gmail</p>
+        <a class="item-email" href="mailto:worthmonetize@gmail.com">worthmonetize@gmail.com</a>
+      </div>
+      <button class="copy-btn" onclick="copy('worthmonetize@gmail.com', this)">Copy</button>
+    </div>
+
+    <div class="contact-item">
+      <div class="item-left">
+        <p class="item-platform">Outlook</p>
+        <a class="item-email" href="mailto:worthmonetize@outlook.com">worthmonetize@outlook.com</a>
+      </div>
+      <button class="copy-btn" onclick="copy('worthmonetize@outlook.com', this)">Copy</button>
+    </div>
+
+    <p class="footer-note">Click an address to open your mail client, or copy it directly.</p>
+    <div class="status"><span class="dot"></span> Usually replies within 24–48 hrs</div>
+  </div>
+
+  <script>
+    function copy(email, btn) {
+      navigator.clipboard.writeText(email).then(() => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
